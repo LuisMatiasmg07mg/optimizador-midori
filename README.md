@@ -35,6 +35,7 @@ Es donde más puede ayudar: con poca RAM, un disco casi lleno o un procesador ju
 - Guarda el valor original de los ajustes y de la energía. Se deshacen con **Volver a lo original**.
 - **No se deshacen:** los archivos que borras y los programas que desinstalas.
 - No instala drivers ni deja nada corriendo cuando la cierras.
+- Al abrirla, consulta en GitHub si hay una versión nueva. No envía datos tuyos y solo se actualiza si tocas **Actualizar**.
 - El código completo está en este repositorio.
 
 Antes de aplicar un perfil, te recomiendo crear un punto de restauración de Windows.

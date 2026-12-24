@@ -20,7 +20,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 [assembly: AssemblyTitle("Optimizador Midori")]
-[assembly: AssemblyVersion("3.3.0.0")]
+[assembly: AssemblyVersion("3.4.0.0")]
 
 namespace OptimizadorPC
 {
@@ -214,7 +214,8 @@ namespace OptimizadorPC
 
             SyncSwitches();
             timer.Tick += (s, e) => { if (WindowState != WindowState.Minimized) Measure(); };
-            Loaded += async (s, e) => { Measure(); timer.Start(); await Review(); };
+            ShowIntro();
+            Loaded += async (s, e) => { Measure(); timer.Start(); Task look = LookForUpdate(); await Review(); await look; };
             Closed += (s, e) => { timer.Stop(); if (scan != null) scan.Stop = true; };
         }
 
@@ -454,8 +455,14 @@ namespace OptimizadorPC
         {
             SetCurrentProcessExplicitAppUserModelID("Midori.Optimizador");
             if (args.Length == 2 && args[0] == "--ajustes") return Tweaks.RunList(args[1]);
+            if (args.Length == 2 && args[0] == "--actualizado") { Updater.WaitFor(args[1]); Ui.JustUpdated = true; }
             bool first;
-            using (new Mutex(true, "OptimizadorPC", out first)) return first ? new Application().Run(new Ui()) : 0;
+            using (new Mutex(true, "OptimizadorPC", out first)) 
+            {
+                if (!first) return 0;
+                Updater.Clean();
+                return new Application().Run(new Ui());
+            }
         }
     }
 }

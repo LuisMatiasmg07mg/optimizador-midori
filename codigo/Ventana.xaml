@@ -67,7 +67,8 @@
   <Border Background="#0B0B0C" Padding="14,22">
     <DockPanel>
       <StackPanel DockPanel.Dock="Top">
-        <TextBlock Text="Optimizador Midori" FontSize="17" FontWeight="SemiBold" Foreground="White" Margin="10,0,0,24"/>
+        <TextBlock Text="Optimizador Midori" FontSize="17" FontWeight="SemiBold" Foreground="White" Margin="10,0,0,2"/>
+        <TextBlock x:Name="VersionText" Text=" " FontSize="12" Foreground="#B0B0B6" Margin="10,0,0,18"/>
         <RadioButton x:Name="NavInicio" Style="{StaticResource Nav}" GroupName="n" Tag="&#xE80F;" Content="Inicio"/>
         <RadioButton x:Name="NavPerfiles" Style="{StaticResource Nav}" GroupName="n" Tag="&#xE9E9;" Content="Perfiles"/>
         <RadioButton x:Name="NavMiPC" Style="{StaticResource Nav}" GroupName="n" Tag="&#xE977;" Content="Mi PC"/>
