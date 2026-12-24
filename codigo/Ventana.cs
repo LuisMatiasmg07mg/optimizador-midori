@@ -20,7 +20,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 [assembly: AssemblyTitle("Optimizador Midori")]
-[assembly: AssemblyVersion("3.4.0.0")]
+[assembly: AssemblyVersion("3.5.0.0")]
 
 namespace OptimizadorPC
 {
@@ -215,6 +215,8 @@ namespace OptimizadorPC
             SyncSwitches();
             timer.Tick += (s, e) => { if (WindowState != WindowState.Minimized) Measure(); };
             ShowIntro();
+            Closing += SayBye;
+            if (Application.Current != null) Application.Current.SessionEnding += (s, e) => leaving = true;
             Loaded += async (s, e) => { Measure(); timer.Start(); Task look = LookForUpdate(); await Review(); await look; };
             Closed += (s, e) => { timer.Stop(); if (scan != null) scan.Stop = true; };
         }

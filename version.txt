@@ -1,3 +1,3 @@
-3.4.0
-94DF8F38680644BEFB518FD64E8D98C672CB3F8D8CA41BB70562C5D7AF073627
-Aviso de versiones nuevas y dos gatos nuevos en la app.
+3.5.0
+9EA77070E6E529CD7FBA765940281C930C975500EC65CA3EF61B9F895A3FA886
+Animación nueva: un ojo de gato que se abre, mira y suelta oscuridad al abrir, cerrar y actualizar la app.
